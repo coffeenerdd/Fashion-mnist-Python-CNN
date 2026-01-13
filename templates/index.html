@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Klasyfikacja obrazu ubrania</title>
+</head>
+<body>
+    <h1>Klasyfikacja obrazu ubrania</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+            <input type="checkbox" name="invert">Odwróć kolory
+        <button type="submit">Klasyfikuj</button>
+        
+    </form>
+
+    {% if result %}
+        <h2>Wyniki:</h2>
+        <p><b>Model podstawowy:</b> {{ result.basic[0] }}
+           ({{ "%.2f"|format(result.basic[1]*100) }}%)</p>
+
+        <p><b>Model z augmentacją:</b> {{ result.aug[0] }}
+           ({{ "%.2f"|format(result.aug[1]*100) }}%)</p>
+    {% endif %}
+</body>
+</html>
